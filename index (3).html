@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDUSTRIA·SMA — Plateforme de Surveillance Intelligente</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Neutral palette */
+  --bg-app:      #0f1117;
+  --bg-surface:  #161b27;
+  --bg-elevated: #1c2333;
+  --bg-hover:    #212840;
+  --bg-input:    #111827;
+
+  --border:      #232d3f;
+  --border-mid:  #2d3a52;
+  --border-light:#3a4a64;
+
+  --text-primary:   #e4e9f0;
+  --text-secondary: #7a8ea8;
+  --text-tertiary:  #4a5e78;
+  --text-inverse:   #0f1117;
+
+  /* Status colors — muted, professional */
+  --green:       #22c55e;
+  --green-bg:    rgba(34,197,94,0.08);
+  --green-border:rgba(34,197,94,0.2);
+
+  --amber:       #f59e0b;
+  --amber-bg:    rgba(245,158,11,0.08);
+  --amber-border:rgba(245,158,11,0.2);
+
+  --red:         #ef4444;
+  --red-bg:      rgba(239,68,68,0.08);
+  --red-border:  rgba(239,68,68,0.2);
+
+  --blue:        #3b82f6;
+  --blue-bg:     rgba(59,130,246,0.08);
+  --blue-border: rgba(59,130,246,0.2);
+
+  --indigo:      #6366f1;
+  --slate:       #64748b;
+
+  --radius:      6px;
+  --radius-sm:   4px;
+  --transition:  0.18s ease;
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:   0 4px 12px rgba(0,0,0,0.35);
+  --shadow-lg:   0 8px 24px rgba(0,0,0,0.4);
+}
+
+*, *::before, *::after { margin:0;padding:0;box-sizing:border-box; }
+
+html { font-size:14px; }
+
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════
+   HEADER
+══════════════════════════ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  background: var(--blue);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-mark svg { width:18px;height:18px; }
+
+.logo-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.logo-name span {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-tab {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  background: none;
+}
+
+.nav-tab:hover { color:var(--text-primary); background:var(--bg-elevated); }
+.nav-tab.active { color:var(--text-primary); background:var(--bg-elevated); }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clock-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.clock-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.clock-date {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.03em;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.status-dot.live { animation: blink 2s infinite; }
+
+.header-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--blue);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.02em;
+  position: relative;
+}
+
+.btn-primary:hover { background:#2563eb; box-shadow:0 0 0 2px rgba(59,130,246,0.25); }
+
+.btn-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--red);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--bg-surface);
+}
+
+/* ══════════════════════════
+   LAYOUT
+══════════════════════════ */
+.page-body {
+  padding: 20px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ══════════════════════════
+   SECTION LABELS
+══════════════════════════ */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-label::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background:var(--border);
+}
+
+/* ══════════════════════════
+   KPI ROW
+══════════════════════════ */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.kpi-card:hover { border-color:var(--border-mid); box-shadow:var(--shadow-sm); }
+
+.kpi-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+.kpi-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.kpi-icon.blue   { background:var(--blue-bg);  }
+.kpi-icon.green  { background:var(--green-bg);  }
+.kpi-icon.amber  { background:var(--amber-bg);  }
+.kpi-icon.red    { background:var(--red-bg);    }
+
+.kpi-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.kpi-meta {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* ══════════════════════════
+   GRID LAYOUT
+══════════════════════════ */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 320px;
+  gap: 20px;
+}
+
+.col-span-2 { grid-column: 1 / 3; }
+.col-right   { grid-column: 3; grid-row: 1 / 3; }
+
+/* ══════════════════════════
+   PANEL (generic)
+══════════════════════════ */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.panel-meta {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.panel-body { padding: 16px 18px; }
+
+/* ══════════════════════════
+   MACHINE CARDS
+══════════════════════════ */
+.machines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.machine-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.machine-card:hover {
+  border-color: var(--border-mid);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-hover);
+}
+
+.machine-card.status-warning { border-color: var(--amber-border); }
+.machine-card.status-critical {
+  border-color: var(--red-border);
+  animation: card-critical 2.5s infinite;
+}
+
+@keyframes card-critical {
+  0%,100% { border-color:rgba(239,68,68,0.2); }
+  50%      { border-color:rgba(239,68,68,0.5); box-shadow:0 0 12px rgba(239,68,68,0.08); }
+}
+
+.machine-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.machine-id-block {}
+
+.machine-id {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.machine-type {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.status-badge .dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+}
+
+.badge-ok     { background:var(--green-bg); color:var(--green); border:1px solid var(--green-border); }
+.badge-ok .dot { background:var(--green); animation:blink 2.5s infinite; }
+
+.badge-warn   { background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-border); }
+.badge-warn .dot { background:var(--amber); }
+
+.badge-crit   { background:var(--red-bg); color:var(--red); border:1px solid var(--red-border); animation:badge-blink 1s infinite; }
+.badge-crit .dot { background:var(--red); }
+
+@keyframes badge-blink { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+.machine-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 12px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.metric {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+}
+
+.metric-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.metric-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.c-normal { color: var(--text-primary); }
+.c-ok     { color: var(--green); }
+.c-amber  { color: var(--amber); }
+.c-red    { color: var(--red); }
+.c-blue   { color: var(--blue); }
+
+/* Risk bar */
+.risk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.risk-label-text {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.risk-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.risk-track {
+  height: 4px;
+  background: var(--bg-input);
+  border-radius: 2px;
+  overflow: visible;
+  position: relative;
+}
+
+.risk-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.9s cubic-bezier(0.4,0,0.2,1), background 0.4s;
+}
+
+.spark-wrap {
+  height: 32px;
+  margin-top: 8px;
+}
+
+.spark-canvas { width:100%;height:100%; }
+
+/* ══════════════════════════
+   ALERTS PANEL
+══════════════════════════ */
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  overflow-y: auto;
+  max-height: 560px;
+}
+
+.alerts-list::-webkit-scrollbar { width:3px; }
+.alerts-list::-webkit-scrollbar-thumb { background:var(--border-mid);border-radius:2px; }
+
+.alert-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 8px;
+}
+
+.alert-empty-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.alert-empty-text {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-align: center;
+  line-height: 1.8;
+}
+
+.alert-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 3px solid;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  animation: fadeSlide 0.3s ease;
+  transition: opacity var(--transition);
+}
+
+@keyframes fadeSlide {
+  from { transform:translateY(-6px);opacity:0; }
+  to   { transform:translateY(0);opacity:1; }
+}
+
+.alert-item.level-critical { border-left-color: var(--red); }
+.alert-item.level-warning  { border-left-color: var(--amber); }
+.alert-item.level-info     { border-left-color: var(--blue); }
+.alert-item.acked          { opacity:0.4; }
+
+.alert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.alert-machine {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.alert-time {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.alert-msg {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.alert-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.priority-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.chip-p1 { background:var(--red-bg);  color:var(--red);  border:1px solid var(--red-border); }
+.chip-p2 { background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-border); }
+.chip-p3 { background:var(--blue-bg); color:var(--blue);  border:1px solid var(--blue-border); }
+
+.ack-btn {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: none;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all var(--transition);
+  letter-spacing: 0.04em;
+}
+
+.ack-btn:hover { color:var(--green);border-color:var(--green-border);background:var(--green-bg); }
+
+/* ══════════════════════════
+   CHARTS
+══════════════════════════ */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.chart-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  height: 188px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-box-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.live-chip {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  border-radius: 20px;
+  padding: 1px 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.live-chip::before {
+  content:'';
+  width:4px;height:4px;
+  border-radius:50%;
+  background:var(--green);
+  animation:blink 1.5s infinite;
+}
+
+/* ══════════════════════════
+   COORDINATOR
+══════════════════════════ */
+.coordinator-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr 260px;
+  gap: 14px;
+  padding: 16px 18px;
+  align-items: start;
+}
+
+.stat-list { display:flex;flex-direction:column;gap:6px; }
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.stat-key {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.stat-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Network viz */
+.network-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.network-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+.sma-network {
+  position: relative;
+  width: 280px;
+  height: 180px;
+}
+
+.sma-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.conn-line {
+  stroke-dasharray: 5 5;
+  stroke-width: 1;
+  animation: dashFlow 2s linear infinite;
+}
+
+@keyframes dashFlow { to { stroke-dashoffset:-20; } }
+
+.sma-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.sma-node:hover { transform:scale(1.06); }
+
+.node-ring {
+  border-radius: 50%;
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7px;
+  text-align: center;
+  line-height: 1.3;
+  transition: all var(--transition);
+}
+
+.node-text {
+  font-size: 8px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+}
+
+.node-center .node-ring {
+  width:52px;height:52px;
+  border-color:var(--blue-border);
+  background:var(--blue-bg);
+  color:var(--blue);
+  box-shadow:0 0 0 4px rgba(59,130,246,0.06);
+}
+
+.node-machine .node-ring {
+  width:40px;height:40px;
+  border-color:var(--green-border);
+  background:var(--green-bg);
+  color:var(--green);
+}
+
+.node-machine.warn .node-ring {
+  border-color:var(--amber-border);
+  background:var(--amber-bg);
+  color:var(--amber);
+}
+
+.node-machine.crit .node-ring {
+  border-color:var(--red-border);
+  background:var(--red-bg);
+  color:var(--red);
+  animation:node-crit 1s infinite;
+}
+
+@keyframes node-crit {
+  0%,100% { box-shadow:0 0 0 0 rgba(239,68,68,0); }
+  50%      { box-shadow:0 0 0 5px rgba(239,68,68,0.15); }
+}
+
+/* Log */
+.log-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-header {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.log-body {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  height: 165px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.6;
+}
+
+.log-body::-webkit-scrollbar { width:2px; }
+.log-body::-webkit-scrollbar-thumb { background:var(--border-mid); }
+
+.log-line { display:flex;gap:8px;align-items:baseline; }
+.log-ts   { color:var(--text-tertiary);flex-shrink:0;font-size:9px; }
+.log-txt  { color:var(--text-secondary); }
+.log-line.warn .log-txt  { color:var(--amber); }
+.log-line.crit .log-txt  { color:var(--red); }
+.log-line.info .log-ts   { color:var(--blue); }
+
+/* ══════════════════════════
+   MODAL
+══════════════════════════ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+.modal-overlay.open { display:flex; }
+
+.modal {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius);
+  width: 500px;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.25s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+}
+
+@keyframes modalIn {
+  from { transform:translateY(-12px) scale(0.97);opacity:0; }
+  to   { transform:translateY(0) scale(1);opacity:1; }
+}
+
+.modal-head {
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.modal-subtitle {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.modal-body {
+  padding: 16px 22px;
+}
+
+.modal-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inject-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.inject-option:hover {
+  border-color: var(--border-mid);
+  background: var(--bg-hover);
+}
+
+.inject-option.selected {
+  border-color: var(--blue);
+  background: var(--blue-bg);
+}
+
+.inject-machine {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  min-width: 82px;
+}
+
+.inject-desc {
+  flex: 1;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.severity-chip {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.06em;
+}
+
+.sev-critical { background:var(--red-bg); color:var(--red); border:1px solid var(--red-border); }
+.sev-warning  { background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-border); }
+
+.modal-foot {
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-secondary {
+  padding: 7px 16px;
+  background: none;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-secondary:hover { border-color:var(--border-light);color:var(--text-primary); }
+
+.btn-danger {
+  padding: 7px 16px;
+  background: var(--red);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-danger:hover { background:#dc2626; box-shadow:0 0 0 2px rgba(239,68,68,0.25); }
+
+/* ══════════════════════════
+   FOOTER
+══════════════════════════ */
+footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  position: relative;
+  z-index: 10;
+}
+
+.footer-left,.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--border);
+}
+
+/* ══════════════════════════
+   SCROLLBAR
+══════════════════════════ */
+::-webkit-scrollbar { width:4px;height:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border-mid);border-radius:2px; }
+
+/* ══════════════════════════
+   RESPONSIVE
+══════════════════════════ */
+@media (max-width:1280px) {
+  .main-grid { grid-template-columns:1fr 1fr; }
+  .col-span-2 { grid-column:1/-1; }
+  .col-right  { grid-column:1/-1;grid-row:auto; }
+  .kpi-row    { grid-template-columns:repeat(3,1fr); }
+  .coordinator-grid { grid-template-columns:180px 1fr; }
+  .log-panel { grid-column:1/-1; }
+}
+
+@media (max-width:860px) {
+  header { padding:0 16px; }
+  .header-nav,.logo-name span { display:none; }
+  .page-body { padding:14px 16px 32px; }
+  .kpi-row { grid-template-columns:repeat(2,1fr); }
+  .main-grid { grid-template-columns:1fr; }
+  .machines-grid { grid-template-columns:1fr; }
+  .charts-row { grid-template-columns:1fr; }
+  .coordinator-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 18 18" fill="none">
+        <rect x="1" y="1" width="7" height="7" rx="1" fill="white" opacity="0.9"/>
+        <rect x="10" y="1" width="7" height="7" rx="1" fill="white" opacity="0.5"/>
+        <rect x="1" y="10" width="7" height="7" rx="1" fill="white" opacity="0.5"/>
+        <rect x="10" y="10" width="7" height="7" rx="1" fill="white" opacity="0.25"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-name">Industria<span>·SMA</span></div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <button class="nav-tab active">Tableau de bord</button>
+    <button class="nav-tab">Machines</button>
+    <button class="nav-tab">Alertes</button>
+    <button class="nav-tab">Rapports</button>
+  </nav>
+
+  <div class="header-right">
+    <div class="status-pill">
+      <div class="status-dot live"></div>
+      Opérationnel
+    </div>
+    <div class="header-divider"></div>
+    <div class="clock-block">
+      <div class="clock-time" id="clock">--:--:--</div>
+      <div class="clock-date" id="clockDate">---</div>
+    </div>
+    <div class="header-divider"></div>
+    <button class="btn-primary" onclick="openModal()">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 1a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 1z"/>
+      </svg>
+      Injecter anomalie
+      <div class="btn-badge" id="alertCount">0</div>
+    </button>
+  </div>
+</header>
+
+<!-- BODY -->
+<div class="page-body">
+
+  <!-- KPI ROW -->
+  <div>
+    <div class="section-label">Vue d'ensemble</div>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-card-header">
+          <span class="kpi-label">Machines surveillées</span>
+          <div class="kpi-icon blue">🤖</div>
+        </div>
+        <div class="kpi-value" style="color:var(--blue)">3</div>
+        <div class="kpi-meta">Agents virtuels actifs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-header">
+          <span class="kpi-label">Score de risque global</span>
+          <div class="kpi-icon green">📉</div>
+        </div>
+        <div class="kpi-value" id="globalRisk" style="color:var(--green)">--%</div>
+        <div class="kpi-meta">RF Prédicteur</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-header">
+          <span class="kpi-label">Alertes actives</span>
+          <div class="kpi-icon amber">🔔</div>
+        </div>
+        <div class="kpi-value" id="activeAlertsKpi" style="color:var(--amber)">0</div>
+        <div class="kpi-meta">Triage SMA</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-header">
+          <span class="kpi-label">Courant moyen</span>
+          <div class="kpi-icon blue">⚡</div>
+        </div>
+        <div class="kpi-value" id="avgCurrent" style="color:var(--text-primary)">--</div>
+        <div class="kpi-meta">Ampères · flotte</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-header">
+          <span class="kpi-label">Fenêtre glissante</span>
+          <div class="kpi-icon green">📊</div>
+        </div>
+        <div class="kpi-value" style="color:var(--text-primary)">30</div>
+        <div class="kpi-meta">Pas de temps</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- Machines -->
+    <div class="panel col-span-2">
+      <div class="panel-header">
+        <div class="panel-title">Agents machines — Cartographie électrique</div>
+        <div class="panel-meta">MOD.01 · 3 agents actifs</div>
+      </div>
+      <div class="machines-grid" id="machinesGrid"></div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="panel col-right">
+      <div class="panel-header">
+        <div class="panel-title">Flux d'alertes</div>
+        <div class="panel-meta">Triage SMA</div>
+      </div>
+      <div class="alerts-list" id="alertsList">
+        <div class="alert-empty">
+          <div class="alert-empty-icon">✓</div>
+          <div class="alert-empty-text">Aucune alerte active<br>Surveillance en cours</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="panel col-span-2">
+      <div class="panel-header">
+        <div class="panel-title">Historique temps réel</div>
+        <div class="panel-meta">Fenêtre 30 pas · MOD.04</div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-box">
+          <div class="chart-box-title">
+            <span>Courant (A) — Toutes machines</span>
+            <span class="live-chip">LIVE</span>
+          </div>
+          <canvas id="currentChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-box-title">
+            <span>Score risque IA (%) — RF Prédicteur</span>
+            <span class="live-chip">LIVE</span>
+          </div>
+          <canvas id="riskChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COORDINATOR -->
+  <div>
+    <div class="section-label">Agent coordinateur SMA</div>
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Réseau multi-agents — Coordinateur</div>
+        <div class="panel-meta" id="uptimeLabel">Uptime : 00:00:00</div>
+      </div>
+      <div class="coordinator-grid">
+        <div class="stat-list">
+          <div class="stat-row">
+            <span class="stat-key">Messages échangés</span>
+            <span class="stat-val" id="msgCount">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Cycles de triage</span>
+            <span class="stat-val" id="triageCount">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Priorité max</span>
+            <span class="stat-val" id="maxPriority" style="color:var(--green)">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Débit géré</span>
+            <span class="stat-val" id="debitKw">0.0 kW</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Tick système</span>
+            <span class="stat-val" id="tickLabel" style="color:var(--text-tertiary)">0</span>
+          </div>
+        </div>
+
+        <div class="network-box">
+          <div class="network-label">Topologie réseau SMA</div>
+          <div class="sma-network">
+            <svg class="sma-svg" id="smaSvg"></svg>
+            <div class="sma-node node-center" style="left:114px;top:64px;">
+              <div class="node-ring">COORD<br>AGENT</div>
+              <div class="node-text">Coordinateur</div>
+            </div>
+            <div class="sma-node node-machine" id="node-CNC-01" style="left:20px;top:8px;">
+              <div class="node-ring">CNC-01</div>
+              <div class="node-text">CNC-01</div>
+            </div>
+            <div class="sma-node node-machine" id="node-ROBOT-01" style="left:208px;top:8px;">
+              <div class="node-ring">ROB-01</div>
+              <div class="node-text">ROBOT-01</div>
+            </div>
+            <div class="sma-node node-machine" id="node-CONVEY-01" style="left:114px;top:130px;">
+              <div class="node-ring">CONV-01</div>
+              <div class="node-text">CONVEY-01</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-panel">
+          <div class="log-header">Journal coordinateur</div>
+          <div class="log-body" id="coordLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <span>Industria·SMA v2.0</span>
+    <div class="footer-sep"></div>
+    <span>3 agents actifs</span>
+    <div class="footer-sep"></div>
+    <span>RFPredictor · I4.0</span>
+  </div>
+  <div class="footer-right">
+    <span id="footerStatus" style="color:var(--green)">● Système opérationnel</span>
+    <div class="footer-sep"></div>
+    <span id="footerTick">Tick 0</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Injecter une anomalie</div>
+      <div class="modal-subtitle">Sélectionnez un scénario de défaillance à simuler</div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-options">
+        <div class="inject-option" onclick="selectInject(this,'cnc_surge')">
+          <div class="inject-machine">CNC-01</div>
+          <div class="inject-desc">Surge courant (I > 2σ) — Risque critique IA : <strong style="color:var(--red)">87%</strong></div>
+          <div class="severity-chip sev-critical">CRITIQUE</div>
+        </div>
+        <div class="inject-option" onclick="selectInject(this,'cnc_temp')">
+          <div class="inject-machine">CNC-01</div>
+          <div class="inject-desc">Dérive thermique + vibrations — Risque IA : <strong style="color:var(--amber)">63%</strong></div>
+          <div class="severity-chip sev-warning">AVERTISSEMENT</div>
+        </div>
+        <div class="inject-option" onclick="selectInject(this,'robot_bearing')">
+          <div class="inject-machine">ROBOT-01</div>
+          <div class="inject-desc">Défaillance roulement imminente — Risque IA : <strong style="color:var(--red)">91%</strong></div>
+          <div class="severity-chip sev-critical">CRITIQUE</div>
+        </div>
+        <div class="inject-option" onclick="selectInject(this,'convey_slip')">
+          <div class="inject-machine">CONVEY-01</div>
+          <div class="inject-desc">Glissement courroie détecté — Risque IA : <strong style="color:var(--amber)">48%</strong></div>
+          <div class="severity-chip sev-warning">AVERTISSEMENT</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" onclick="closeModal()">Annuler</button>
+      <button class="btn-danger" onclick="confirmInject()">Injecter l'anomalie</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ═══════════════════════════════
+//  STATE
+// ═══════════════════════════════
+const STATE = {
+  tick: 0,
+  msgCount: 0,
+  triageCount: 0,
+  alertCount: 0,
+  startTime: Date.now(),
+  selectedInject: null,
+  machines: {
+    'CNC-01':    { id:'CNC-01',    type:'Centre d\'usinage CNC',    criticality:1.5, current:42, temp:62, vib:0.8, pressure:5.2, riskScore:5,  status:'ok', history:{current:[],risk:[]}, anomaly:null },
+    'ROBOT-01':  { id:'ROBOT-01',  type:'Bras robotisé 6 axes',     criticality:1.2, current:28, temp:55, vib:0.5, pressure:4.8, riskScore:8,  status:'ok', history:{current:[],risk:[]}, anomaly:null },
+    'CONVEY-01': { id:'CONVEY-01', type:'Convoyeur industriel',      criticality:0.8, current:15, temp:48, vib:0.3, pressure:3.5, riskScore:3,  status:'ok', history:{current:[],risk:[]}, anomaly:null },
+  },
+  alerts: [],
+  charts: { current:null, risk:null }
+};
+
+const WINDOW = 30;
+const noise = (b,a=1) => b + (Math.random()-.5)*2*a;
+
+// ═══════════════════════════════
+//  RF MODEL
+// ═══════════════════════════════
+function rfPredict(id) {
+  const m = STATE.machines[id];
+  if (m.anomaly) return Math.min(100, m.anomaly.riskBoost + noise(0,4));
+  const h = m.history.current.slice(-WINDOW);
+  if (h.length < 2) return noise(5, 3);
+  const mean = h.reduce((a,b)=>a+b)/h.length;
+  const std  = Math.sqrt(h.reduce((a,b)=>a+(b-mean)**2,0)/h.length);
+  const trend = (h[h.length-1]-h[0])/h.length;
+  let r = 0;
+  r += Math.max(0,(mean-35)/40)*25;
+  r += Math.max(0,std/Math.max(mean,1))*30;
+  r += Math.max(0,(m.temp-60)/30)*20;
+  r += Math.max(0,(m.vib-1.0)/2)*15;
+  r += Math.max(0,trend)*10;
+  return Math.min(100, Math.max(0, r + noise(0,3)));
+}
+
+// ═══════════════════════════════
+//  TRIAGE
+// ═══════════════════════════════
+function coordinatorTriage() {
+  const reports = [];
+  for (const [id,m] of Object.entries(STATE.machines)) {
+    if (m.riskScore > 30) reports.push({id, riskScore:m.riskScore, priorityScore:m.riskScore*m.criticality});
+  }
+  reports.sort((a,b)=>b.priorityScore-a.priorityScore);
+  STATE.triageCount++;
+  STATE.msgCount += 3;
+
+  for (const rep of reports) {
+    const m = STATE.machines[rep.id];
+    if (m.riskScore >= 70 && m.status !== 'critical') {
+      m.status = 'critical';
+      pushAlert(rep.id, 'critical', `Risque critique détecté — Score IA : ${rep.riskScore.toFixed(0)}%`, 'P1');
+      addLog(`[CRIT] ${rep.id} — Escalade critique (${rep.riskScore.toFixed(0)}%)`, 'crit');
+    } else if (m.riskScore >= 40 && m.status === 'ok') {
+      m.status = 'warning';
+      pushAlert(rep.id, 'warning', `Dérive détectée — Score IA : ${rep.riskScore.toFixed(0)}%`, 'P2');
+      addLog(`[WARN] ${rep.id} — Dérive signalée (${rep.riskScore.toFixed(0)}%)`, 'warn');
+    }
+    if (m.riskScore < 25 && m.status !== 'ok' && !m.anomaly) {
+      m.status = 'ok';
+      addLog(`[OK]   ${rep.id} — Retour à la normale`, 'ok');
+    }
+  }
+  updateCoordUI(reports);
+}
+
+// ═══════════════════════════════
+//  RENDER MACHINES
+// ═══════════════════════════════
+function renderMachines() {
+  const grid = document.getElementById('machinesGrid');
+  grid.innerHTML = '';
+  for (const [id,m] of Object.entries(STATE.machines)) {
+    const el = document.createElement('div');
+    el.className = 'machine-card';
+    el.id = `machine-${id}`;
+    el.innerHTML = `
+      <div class="machine-top">
+        <div class="machine-id-block">
+          <div class="machine-id">${id}</div>
+          <div class="machine-type">${m.type}</div>
+        </div>
+        <div class="status-badge badge-ok"><div class="dot"></div>Nominal</div>
+      </div>
+      <div class="machine-divider"></div>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-label">Courant</div>
+          <div class="metric-val c-blue val-current">-- A</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Température</div>
+          <div class="metric-val c-normal val-temp">-- °C</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Vibration</div>
+          <div class="metric-val c-ok val-vib">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Pression</div>
+          <div class="metric-val c-normal val-pressure">-- bar</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-label-text">Risque IA</span>
+        <span class="risk-value" style="color:var(--green)">0%</span>
+      </div>
+      <div class="risk-track"><div class="risk-fill" style="width:0%;background:var(--green)"></div></div>
+      <div class="spark-wrap"><canvas class="spark-canvas" width="240" height="32"></canvas></div>
+    `;
+    grid.appendChild(el);
+  }
+}
+
+function updateMachineCard(id) {
+  const m = STATE.machines[id];
+  const el = document.getElementById(`machine-${id}`);
+  if (!el) return;
+
+  const risk = m.riskScore;
+  const rColor = risk>=70?'var(--red)':risk>=40?'var(--amber)':risk>=20?'var(--amber)':'var(--green)';
+  const rHex   = risk>=70?'#ef4444':risk>=40?'#f59e0b':'#22c55e';
+
+  el.className = `machine-card ${m.status==='critical'?'status-critical':m.status==='warning'?'status-warning':''}`;
+
+  const badge = el.querySelector('.status-badge');
+  badge.className = `status-badge ${m.status==='critical'?'badge-crit':m.status==='warning'?'badge-warn':'badge-ok'}`;
+  badge.innerHTML = `<div class="dot"></div>${m.status==='critical'?'Critique':m.status==='warning'?'Alerte':'Nominal'}`;
+
+  const cur = el.querySelector('.val-current');
+  cur.textContent = m.current.toFixed(1)+' A';
+  cur.className = `metric-val ${m.current>60?'c-amber':'c-blue'}`;
+
+  const tmp = el.querySelector('.val-temp');
+  tmp.textContent = m.temp.toFixed(1)+' °C';
+  tmp.className = `metric-val ${m.temp>80?'c-red':m.temp>70?'c-amber':'c-normal'}`;
+
+  const vib = el.querySelector('.val-vib');
+  vib.textContent = m.vib.toFixed(2);
+  vib.className = `metric-val ${m.vib>2?'c-red':m.vib>1.5?'c-amber':'c-ok'}`;
+
+  el.querySelector('.val-pressure').textContent = m.pressure.toFixed(1)+' bar';
+
+  const fill = el.querySelector('.risk-fill');
+  fill.style.width = risk+'%';
+  fill.style.background = rHex;
+
+  const rv = el.querySelector('.risk-value');
+  rv.textContent = risk.toFixed(0)+'%';
+  rv.style.color = rColor;
+
+  drawSparkline(el.querySelector('.spark-canvas'), m.history.current.slice(-20), m.status);
+}
+
+function drawSparkline(canvas, data, status) {
+  if (!canvas || data.length < 2) return;
+  const ctx=canvas.getContext('2d'), W=canvas.width, H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const min=Math.min(...data), max=Math.max(...data), range=max-min||1;
+  const color = status==='critical'?'#ef4444':status==='warning'?'#f59e0b':'#22c55e';
+
+  const pts = data.map((v,i)=>({x:(i/(data.length-1))*W, y:H-((v-min)/range)*(H-4)-2}));
+
+  // Fill
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,color+'28'); g.addColorStop(1,color+'04');
+  ctx.beginPath();
+  pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+  ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath();
+  ctx.fillStyle=g; ctx.fill();
+
+  // Line
+  ctx.beginPath();
+  pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+  ctx.strokeStyle=color; ctx.lineWidth=1.5; ctx.stroke();
+}
+
+// ═══════════════════════════════
+//  ALERTS
+// ═══════════════════════════════
+function pushAlert(machineId, level, message, priority) {
+  const t = new Date().toLocaleTimeString('fr-FR');
+  STATE.alertCount++;
+
+  const list = document.getElementById('alertsList');
+  const empty = list.querySelector('.alert-empty');
+  if (empty) empty.remove();
+
+  const item = document.createElement('div');
+  item.className = `alert-item level-${level}`;
+  const mc = level==='critical'?'var(--red)':level==='warning'?'var(--amber)':'var(--blue)';
+  item.innerHTML = `
+    <div class="alert-top">
+      <span class="alert-machine" style="color:${mc}">${machineId}</span>
+      <span class="alert-time">${t}</span>
+    </div>
+    <div class="alert-msg">${message}</div>
+    <div class="alert-footer">
+      <span class="priority-chip chip-${priority.toLowerCase()}">${priority}</span>
+      <button class="ack-btn" onclick="ackAlert(this)">Acquitter</button>
+    </div>
+  `;
+  list.prepend(item);
+  while (list.children.length > 20) list.lastChild.remove();
+
+  document.getElementById('alertCount').textContent = STATE.alertCount;
+  document.getElementById('activeAlertsKpi').textContent = STATE.alertCount;
+  document.getElementById('activeAlertsKpi').style.color = STATE.alertCount>0?'var(--red)':'var(--green)';
+}
+
+function ackAlert(btn) {
+  btn.closest('.alert-item').classList.add('acked');
+  btn.textContent = 'Acquitté';
+  btn.style.color='var(--green)';
+  btn.style.borderColor='var(--green-border)';
+  btn.style.background='var(--green-bg)';
+  btn.disabled=true;
+}
+
+function addLog(text, type='ok') {
+  const log=document.getElementById('coordLog');
+  const t=new Date().toLocaleTimeString('fr-FR');
+  const line=document.createElement('div');
+  line.className=`log-line ${type}`;
+  line.innerHTML=`<span class="log-ts">${t}</span><span class="log-txt">${text}</span>`;
+  log.prepend(line);
+  while(log.children.length>40) log.lastChild.remove();
+  STATE.msgCount++;
+}
+
+function updateCoordUI(reports) {
+  document.getElementById('msgCount').textContent   = STATE.msgCount;
+  document.getElementById('triageCount').textContent= STATE.triageCount;
+  document.getElementById('tickLabel').textContent  = STATE.tick;
+  document.getElementById('footerTick').textContent = `Tick ${STATE.tick}`;
+
+  const maxP=reports[0];
+  const pEl=document.getElementById('maxPriority');
+  if (maxP) {
+    pEl.textContent=maxP.id;
+    pEl.style.color=maxP.riskScore>=70?'var(--red)':'var(--amber)';
+  } else {
+    pEl.textContent='—';
+    pEl.style.color='var(--green)';
+  }
+
+  for (const [id,m] of Object.entries(STATE.machines)) {
+    const node=document.getElementById(`node-${id}`);
+    if (node) node.className=`sma-node node-machine ${m.status==='critical'?'crit':m.status==='warning'?'warn':''}`;
+  }
+  drawSMAConnections();
+
+  const kw=Object.values(STATE.machines).reduce((s,m)=>s+m.current*0.38,0);
+  document.getElementById('debitKw').textContent=kw.toFixed(1)+' kW';
+
+  const sec=Math.floor((Date.now()-STATE.startTime)/1000);
+  const h=Math.floor(sec/3600),mn=Math.floor((sec%3600)/60),s=sec%60;
+  const fmt=n=>String(n).padStart(2,'0');
+  document.getElementById('uptimeLabel').textContent=`Uptime : ${fmt(h)}:${fmt(mn)}:${fmt(s)}`;
+}
+
+// ═══════════════════════════════
+//  NETWORK VIZ
+// ═══════════════════════════════
+function drawSMAConnections() {
+  const svg=document.getElementById('smaSvg');
+  svg.innerHTML='';
+  const C={x:140,y:90};
+  const MP={'CNC-01':{x:42,y:28},'ROBOT-01':{x:228,y:28},'CONVEY-01':{x:136,y:152}};
+
+  for (const [id,pos] of Object.entries(MP)) {
+    const m=STATE.machines[id];
+    const color=m.status==='critical'?'#ef4444':m.status==='warning'?'#f59e0b':'#22c55e';
+    const op=m.status!=='ok'?'0.7':'0.25';
+
+    const bg=document.createElementNS('http://www.w3.org/2000/svg','line');
+    ['x1','y1','x2','y2'].forEach((a,i)=>bg.setAttribute(a,[C.x,C.y,pos.x,pos.y][i]));
+    bg.setAttribute('stroke',color); bg.setAttribute('stroke-width','4'); bg.setAttribute('opacity','0.06');
+    svg.appendChild(bg);
+
+    const ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+    ['x1','y1','x2','y2'].forEach((a,i)=>ln.setAttribute(a,[C.x,C.y,pos.x,pos.y][i]));
+    ln.setAttribute('stroke',color); ln.setAttribute('class','conn-line'); ln.setAttribute('opacity',op);
+    svg.appendChild(ln);
+  }
+}
+
+// ═══════════════════════════════
+//  CHARTS
+// ═══════════════════════════════
+function initCharts() {
+  const labels = Array.from({length:WINDOW},(_,i)=>i);
+  const palette = {'CNC-01':'#3b82f6','ROBOT-01':'#22c55e','CONVEY-01':'#f59e0b'};
+
+  const opts = (unit,min,max) => ({
+    animation:false, responsive:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{
+      legend:{display:true,labels:{color:'#4a5e78',font:{family:'JetBrains Mono',size:9},boxWidth:16,boxHeight:1,padding:10}},
+      tooltip:{backgroundColor:'#1c2333',borderColor:'#232d3f',borderWidth:1,
+        titleFont:{family:'JetBrains Mono',size:9},bodyFont:{family:'JetBrains Mono',size:9},
+        callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}${unit}`}}
+    },
+    scales:{
+      x:{display:false},
+      y:{min,max,
+        grid:{color:'rgba(255,255,255,0.03)',drawBorder:false},
+        border:{display:false},
+        ticks:{color:'#4a5e78',font:{family:'JetBrains Mono',size:9},callback:v=>v+unit}
+      }
+    }
+  });
+
+  const setup = (id,unit,min,max,def) => {
+    const c=document.getElementById(id);
+    c.width=c.parentElement.clientWidth-28; c.height=130;
+    return new Chart(c,{type:'line',
+      data:{labels,datasets:Object.entries(STATE.machines).map(([mid])=>({
+        label:mid,data:Array(WINDOW).fill(def),
+        borderColor:palette[mid],backgroundColor:palette[mid]+'14',
+        borderWidth:1.5,pointRadius:0,tension:0.4,fill:true
+      }))},
+      options:{...opts(unit,min,max)}
+    });
+  };
+
+  STATE.charts.current = setup('currentChart','A',undefined,undefined,30);
+  STATE.charts.risk    = setup('riskChart','%',0,100,0);
+}
+
+function updateCharts() {
+  if (!STATE.charts.current||!STATE.charts.risk) return;
+  Object.keys(STATE.machines).forEach((id,i)=>{
+    const m=STATE.machines[id];
+    const pad=h=>Array(Math.max(0,WINDOW-h.length)).fill(null);
+    STATE.charts.current.data.datasets[i].data=[...pad(m.history.current),...m.history.current.slice(-WINDOW)];
+    STATE.charts.risk.data.datasets[i].data=[...pad(m.history.risk),...m.history.risk.slice(-WINDOW)];
+  });
+  STATE.charts.current.update('none');
+  STATE.charts.risk.update('none');
+}
+
+// ═══════════════════════════════
+//  SIMULATION
+// ═══════════════════════════════
+const BASE = {current:{'CNC-01':42,'ROBOT-01':28,'CONVEY-01':15},temp:{'CNC-01':62,'ROBOT-01':55,'CONVEY-01':48}};
+
+function simulationTick() {
+  STATE.tick++;
+  const ids=Object.keys(STATE.machines);
+
+  for (const [id,m] of Object.entries(STATE.machines)) {
+    if (m.anomaly) {
+      m.current=noise(m.anomaly.current,3); m.temp=noise(m.anomaly.temp,2);
+      m.vib=noise(m.anomaly.vib,0.2); m.pressure=noise(m.anomaly.pressure,0.3);
+      if (--m.anomaly.ttl<=0) {
+        m.anomaly=null;
+        addLog(`[SYS]  ${id} — Anomalie terminée, retour nominal`,'ok');
+        setTimeout(()=>{ m.status='ok'; m.riskScore=noise(5,3); },3000);
+      }
+    } else {
+      const w=Math.sin(STATE.tick*0.05+ids.indexOf(id))*3;
+      m.current=noise(BASE.current[id]+w,1.5); m.temp=noise(BASE.temp[id]+w*.5,1);
+      m.vib=noise(0.5+Math.abs(w)*.05,.1); m.pressure=noise(4.5,.2);
+    }
+
+    m.history.current.push(m.current);
+    if (m.history.current.length>60) m.history.current.shift();
+    m.riskScore=rfPredict(id);
+    m.history.risk.push(m.riskScore);
+    if (m.history.risk.length>60) m.history.risk.shift();
+
+    updateMachineCard(id);
+  }
+
+  if (STATE.tick%3===0) coordinatorTriage();
+
+  const currs=Object.values(STATE.machines).map(m=>m.current);
+  document.getElementById('avgCurrent').textContent=(currs.reduce((a,b)=>a+b)/currs.length).toFixed(1);
+
+  const maxR=Math.max(...Object.values(STATE.machines).map(m=>m.riskScore));
+  const gEl=document.getElementById('globalRisk');
+  gEl.textContent=maxR.toFixed(0)+'%';
+  gEl.style.color=maxR>=70?'var(--red)':maxR>=40?'var(--amber)':'var(--green)';
+
+  if (STATE.tick%5===0) updateCharts();
+  if (STATE.tick%15===0) {
+    const a=Object.values(STATE.machines).filter(m=>m.status!=='ok').length;
+    addLog(`[SYS]  Cycle #${STATE.triageCount} — ${a} anomalie(s) active(s)`,'info');
+  }
+}
+
+// ═══════════════════════════════
+//  CLOCK
+// ═══════════════════════════════
+function updateClock() {
+  const now=new Date();
+  document.getElementById('clock').textContent=now.toLocaleTimeString('fr-FR');
+  document.getElementById('clockDate').textContent=
+    now.toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+}
+
+// ═══════════════════════════════
+//  MODAL
+// ═══════════════════════════════
+const ANOMALY_CONFIGS = {
+  cnc_surge:     {current:78,temp:82,vib:2.5,pressure:6.8,riskBoost:87,ttl:20,machine:'CNC-01'},
+  cnc_temp:      {current:51,temp:91,vib:1.8,pressure:5.8,riskBoost:63,ttl:18,machine:'CNC-01'},
+  robot_bearing: {current:35,temp:77,vib:3.2,pressure:5.0,riskBoost:91,ttl:22,machine:'ROBOT-01'},
+  convey_slip:   {current:22,temp:58,vib:1.5,pressure:3.2,riskBoost:48,ttl:15,machine:'CONVEY-01'},
+};
+
+function openModal()  { document.getElementById('modal').classList.add('open'); }
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  STATE.selectedInject=null;
+  document.querySelectorAll('.inject-option').forEach(e=>e.classList.remove('selected'));
+}
+function selectInject(el,type) {
+  document.querySelectorAll('.inject-option').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+  STATE.selectedInject=type;
+}
+function confirmInject() {
+  if (!STATE.selectedInject) return;
+  const cfg=ANOMALY_CONFIGS[STATE.selectedInject];
+  STATE.machines[cfg.machine].anomaly={...cfg};
+  addLog(`[INJ]  ${cfg.machine} — Anomalie injectée (boost IA : ${cfg.riskBoost}%)`,'crit');
+  closeModal();
+}
+
+// ═══════════════════════════════
+//  BOOT
+// ═══════════════════════════════
+renderMachines();
+setTimeout(()=>{
+  initCharts();
+  drawSMAConnections();
+  addLog('[SYS]  Agent coordinateur démarré','info');
+  addLog('[SYS]  3 agents machines initialisés','ok');
+  addLog('[SYS]  RFPredictor chargé (30 features)','ok');
+  addLog('[SSE]  Stream temps réel actif','info');
+  setInterval(simulationTick, 800);
+  setInterval(updateClock, 1000);
+  updateClock();
+},300);
+</script>
+</body>
+</html>

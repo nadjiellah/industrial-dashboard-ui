@@ -1,0 +1,1295 @@
+/* Industria·SMA — design from index prototype */
+
+.industria-app {
+  --ind-bg-app: #0f1117;
+  --ind-bg-surface: #161b27;
+  --ind-bg-elevated: #1c2333;
+  --ind-bg-hover: #212840;
+  --ind-bg-input: #111827;
+  --ind-border: #232d3f;
+  --ind-border-mid: #2d3a52;
+  --ind-border-light: #3a4a64;
+  --ind-text-primary: #e4e9f0;
+  --ind-text-secondary: #7a8ea8;
+  --ind-text-tertiary: #4a5e78;
+  --ind-green: #22c55e;
+  --ind-green-bg: rgba(34, 197, 94, 0.08);
+  --ind-green-border: rgba(34, 197, 94, 0.2);
+  --ind-amber: #f59e0b;
+  --ind-amber-bg: rgba(245, 158, 11, 0.08);
+  --ind-amber-border: rgba(245, 158, 11, 0.2);
+  --ind-red: #ef4444;
+  --ind-red-bg: rgba(239, 68, 68, 0.08);
+  --ind-red-border: rgba(239, 68, 68, 0.2);
+  --ind-blue: #3b82f6;
+  --ind-blue-bg: rgba(59, 130, 246, 0.08);
+  --ind-blue-border: rgba(59, 130, 246, 0.2);
+  --ind-radius: 6px;
+  --ind-radius-sm: 4px;
+  --ind-transition: 0.18s ease;
+  --ind-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  min-height: 100vh;
+  background: var(--ind-bg-app);
+  color: var(--ind-text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.industria-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--ind-bg-surface);
+  border-bottom: 1px solid var(--ind-border);
+  backdrop-filter: blur(12px);
+}
+
+.industria-app .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.industria-app .logo-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+}
+
+.industria-app .logo-btn:hover .logo-name {
+  color: var(--ind-text-primary);
+}
+
+.industria-app .nav-tab {
+  position: relative;
+}
+
+.industria-app .nav-tab-badge {
+  margin-left: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--ind-red);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.industria-app .panel-full {
+  grid-column: 1 / -1;
+}
+
+.industria-app .machines-summary-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.industria-app .summary-chip {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--ind-bg-surface);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius);
+}
+
+.industria-app .summary-chip.ok {
+  border-color: var(--ind-green-border);
+  background: var(--ind-green-bg);
+}
+
+.industria-app .summary-chip.warn {
+  border-color: var(--ind-amber-border);
+  background: var(--ind-amber-bg);
+}
+
+.industria-app .summary-chip.crit {
+  border-color: var(--ind-red-border);
+  background: var(--ind-red-bg);
+}
+
+.industria-app .summary-count {
+  font-family: var(--font-mono), monospace;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.industria-app .summary-chip.ok .summary-count { color: var(--ind-green); }
+.industria-app .summary-chip.warn .summary-count { color: var(--ind-amber); }
+.industria-app .summary-chip.crit .summary-count { color: var(--ind-red); }
+
+.industria-app .summary-label {
+  font-size: 11px;
+  color: var(--ind-text-tertiary);
+  font-weight: 500;
+}
+
+.industria-app .machines-grid-full {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.industria-app .alerts-stats-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.industria-app .alerts-stat-card {
+  background: var(--ind-bg-surface);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.industria-app .alerts-stat-value {
+  font-family: var(--font-mono), monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ind-text-primary);
+}
+
+.industria-app .alerts-stat-label {
+  font-size: 10px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-app .alerts-list-full {
+  max-height: none;
+  min-height: 320px;
+}
+
+.industria-app .reports-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.industria-app .reports-meta-item {
+  background: var(--ind-bg-elevated);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.industria-app .reports-meta-key {
+  font-size: 10px;
+  color: var(--ind-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.industria-app .reports-meta-val {
+  font-family: var(--font-mono), monospace;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.industria-app .reports-table-wrap {
+  overflow-x: auto;
+  padding: 0 18px 16px;
+}
+
+.industria-app .reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.industria-app .reports-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ind-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--ind-border);
+}
+
+.industria-app .reports-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ind-border);
+  color: var(--ind-text-secondary);
+}
+
+.industria-app .reports-table tbody tr:hover td {
+  background: var(--ind-bg-elevated);
+}
+
+.industria-app .reports-mono {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  color: var(--ind-text-primary);
+}
+
+.industria-app .reports-status-ok { color: var(--ind-green); font-weight: 600; }
+.industria-app .reports-status-warn { color: var(--ind-amber); font-weight: 600; }
+.industria-app .reports-status-crit { color: var(--ind-red); font-weight: 600; }
+
+.industria-app .reports-log-body {
+  margin: 0 18px 16px;
+  max-height: 240px;
+}
+
+.industria-app .reports-empty-log {
+  color: var(--ind-text-tertiary);
+  font-size: 11px;
+}
+
+.industria-app .logo-mark {
+  width: 30px;
+  height: 30px;
+  background: var(--ind-blue);
+  border-radius: var(--ind-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.industria-app .logo-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.industria-app .logo-name span {
+  color: var(--ind-text-tertiary);
+  font-weight: 400;
+}
+
+.industria-app .header-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.industria-app .nav-tab {
+  padding: 6px 12px;
+  border-radius: var(--ind-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ind-text-secondary);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all var(--ind-transition);
+}
+
+.industria-app .nav-tab:hover,
+.industria-app .nav-tab.active {
+  color: var(--ind-text-primary);
+  background: var(--ind-bg-elevated);
+}
+
+.industria-app .header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.industria-app .clock-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.industria-app .clock-time {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.industria-app .clock-date {
+  font-size: 10px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-app .status-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--ind-green-bg);
+  border: 1px solid var(--ind-green-border);
+  color: var(--ind-green);
+}
+
+.industria-app .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ind-green);
+}
+
+.industria-app .status-dot.live {
+  animation: ind-blink 2s infinite;
+}
+
+.industria-app .header-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--ind-border);
+}
+
+.industria-app .btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--ind-blue);
+  border: none;
+  border-radius: var(--ind-radius-sm);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--ind-transition);
+}
+
+.industria-app .btn-primary:hover {
+  background: #2563eb;
+}
+
+.industria-app .btn-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--ind-red);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ind-bg-surface);
+}
+
+.industria-app .page-body {
+  padding: 20px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.industria-app .section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ind-text-tertiary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.industria-app .section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ind-border);
+}
+
+.industria-app .kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.industria-app .kpi-card {
+  background: var(--ind-bg-surface);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color var(--ind-transition), box-shadow var(--ind-transition);
+}
+
+.industria-app .kpi-card:hover {
+  border-color: var(--ind-border-mid);
+  box-shadow: var(--ind-shadow-sm);
+}
+
+.industria-app .kpi-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.industria-app .kpi-label {
+  font-size: 11px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-app .kpi-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--ind-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.industria-app .kpi-icon.blue { background: var(--ind-blue-bg); }
+.industria-app .kpi-icon.green { background: var(--ind-green-bg); }
+.industria-app .kpi-icon.amber { background: var(--ind-amber-bg); }
+
+.industria-app .kpi-value {
+  font-family: var(--font-mono), monospace;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.industria-app .kpi-meta {
+  font-size: 11px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-app .main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 320px;
+  gap: 20px;
+}
+
+.industria-app .col-span-2 { grid-column: 1 / 3; }
+.industria-app .col-right { grid-column: 3; grid-row: 1 / 3; }
+
+.industria-app .panel {
+  background: var(--ind-bg-surface);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius);
+  overflow: hidden;
+}
+
+.industria-app .panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ind-border);
+}
+
+.industria-app .panel-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.industria-app .panel-meta {
+  font-size: 11px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-app .machines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.industria-app .machine-card {
+  background: var(--ind-bg-elevated);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius);
+  padding: 14px 16px;
+  transition: all var(--ind-transition);
+}
+
+.industria-app .machine-card:hover {
+  border-color: var(--ind-border-mid);
+  box-shadow: var(--ind-shadow-sm);
+  background: var(--ind-bg-hover);
+}
+
+.industria-app .machine-card.status-warning { border-color: var(--ind-amber-border); }
+
+.industria-app .machine-card.status-critical {
+  border-color: var(--ind-red-border);
+  animation: ind-card-critical 2.5s infinite;
+}
+
+@keyframes ind-card-critical {
+  0%, 100% { border-color: rgba(239, 68, 68, 0.2); }
+  50% { border-color: rgba(239, 68, 68, 0.5); box-shadow: 0 0 12px rgba(239, 68, 68, 0.08); }
+}
+
+.industria-app .machine-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.industria-app .machine-id {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.industria-app .machine-type {
+  font-size: 10px;
+  color: var(--ind-text-tertiary);
+  margin-top: 2px;
+}
+
+.industria-app .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.industria-app .status-badge .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.industria-app .badge-ok {
+  background: var(--ind-green-bg);
+  color: var(--ind-green);
+  border: 1px solid var(--ind-green-border);
+}
+
+.industria-app .badge-ok .dot {
+  background: var(--ind-green);
+  animation: ind-blink 2.5s infinite;
+}
+
+.industria-app .badge-warn {
+  background: var(--ind-amber-bg);
+  color: var(--ind-amber);
+  border: 1px solid var(--ind-amber-border);
+}
+
+.industria-app .badge-warn .dot { background: var(--ind-amber); }
+
+.industria-app .badge-crit {
+  background: var(--ind-red-bg);
+  color: var(--ind-red);
+  border: 1px solid var(--ind-red-border);
+  animation: ind-badge-blink 1s infinite;
+}
+
+.industria-app .badge-crit .dot { background: var(--ind-red); }
+
+@keyframes ind-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes ind-badge-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.industria-app .machine-divider {
+  height: 1px;
+  background: var(--ind-border);
+  margin-bottom: 12px;
+}
+
+.industria-app .metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.industria-app .metric {
+  background: var(--ind-bg-input);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius-sm);
+  padding: 7px 10px;
+}
+
+.industria-app .metric-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--ind-text-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.industria-app .metric-val {
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color var(--ind-transition);
+}
+
+.industria-app .c-normal { color: var(--ind-text-primary); }
+.industria-app .c-ok { color: var(--ind-green); }
+.industria-app .c-amber { color: var(--ind-amber); }
+.industria-app .c-red { color: var(--ind-red); }
+.industria-app .c-blue { color: var(--ind-blue); }
+
+.industria-app .risk-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.industria-app .risk-label-text {
+  font-size: 10px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-app .risk-value {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.industria-app .risk-track {
+  height: 4px;
+  background: var(--ind-bg-input);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.industria-app .risk-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s;
+}
+
+.industria-app .spark-wrap {
+  height: 32px;
+  margin-top: 8px;
+}
+
+.industria-app .spark-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.industria-app .alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  overflow-y: auto;
+  max-height: 560px;
+}
+
+.industria-app .alert-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 8px;
+}
+
+.industria-app .alert-empty-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ind-green-bg);
+  border: 1px solid var(--ind-green-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.industria-app .alert-empty-text {
+  font-size: 11px;
+  color: var(--ind-text-tertiary);
+  text-align: center;
+  line-height: 1.8;
+}
+
+.industria-app .alert-item {
+  background: var(--ind-bg-elevated);
+  border: 1px solid var(--ind-border);
+  border-left: 3px solid;
+  border-radius: var(--ind-radius-sm);
+  padding: 10px 12px;
+  animation: ind-fade-slide 0.3s ease;
+}
+
+@keyframes ind-fade-slide {
+  from { transform: translateY(-6px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.industria-app .alert-item.level-critical { border-left-color: var(--ind-red); }
+.industria-app .alert-item.level-warning { border-left-color: var(--ind-amber); }
+.industria-app .alert-item.level-info { border-left-color: var(--ind-blue); }
+.industria-app .alert-item.acked { opacity: 0.4; }
+
+.industria-app .alert-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.industria-app .alert-machine {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.industria-app .alert-time {
+  font-size: 10px;
+  color: var(--ind-text-tertiary);
+  font-family: var(--font-mono), monospace;
+}
+
+.industria-app .alert-msg {
+  font-size: 11px;
+  color: var(--ind-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.industria-app .alert-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.industria-app .priority-chip {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.industria-app .chip-p1 {
+  background: var(--ind-red-bg);
+  color: var(--ind-red);
+  border: 1px solid var(--ind-red-border);
+}
+
+.industria-app .chip-p2 {
+  background: var(--ind-amber-bg);
+  color: var(--ind-amber);
+  border: 1px solid var(--ind-amber-border);
+}
+
+.industria-app .chip-p3 {
+  background: var(--ind-blue-bg);
+  color: var(--ind-blue);
+  border: 1px solid var(--ind-blue-border);
+}
+
+.industria-app .ack-btn {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--ind-text-tertiary);
+  border: 1px solid var(--ind-border);
+  border-radius: 3px;
+  background: none;
+  padding: 2px 8px;
+  cursor: pointer;
+  transition: all var(--ind-transition);
+}
+
+.industria-app .ack-btn:hover:not(:disabled) {
+  color: var(--ind-green);
+  border-color: var(--ind-green-border);
+  background: var(--ind-green-bg);
+}
+
+.industria-app .charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.industria-app .chart-box {
+  background: var(--ind-bg-elevated);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius-sm);
+  padding: 12px 14px;
+  min-height: 188px;
+}
+
+.industria-app .chart-box-title {
+  font-size: 11px;
+  color: var(--ind-text-secondary);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.industria-app .live-chip {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--ind-green);
+  background: var(--ind-green-bg);
+  border: 1px solid var(--ind-green-border);
+  border-radius: 20px;
+  padding: 1px 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.industria-app .live-chip::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ind-green);
+  animation: ind-blink 1.5s infinite;
+}
+
+.industria-app .chart-canvas-wrap {
+  height: 130px;
+}
+
+.industria-app .coordinator-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr 260px;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.industria-app .stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.industria-app .stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--ind-bg-elevated);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius-sm);
+}
+
+.industria-app .stat-key {
+  font-size: 11px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-app .stat-val {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.industria-app .network-box {
+  background: var(--ind-bg-elevated);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius);
+  padding: 14px;
+}
+
+.industria-app .network-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ind-text-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.industria-app .sma-network {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  margin: 0 auto;
+}
+
+.industria-app .sma-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.industria-app .conn-line {
+  stroke-dasharray: 5 5;
+  animation: ind-dash-flow 2s linear infinite;
+}
+
+@keyframes ind-dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+.industria-app .sma-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.industria-app .node-ring {
+  border-radius: 50%;
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 7px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.industria-app .node-text {
+  font-size: 8px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-app .node-center .node-ring {
+  width: 52px;
+  height: 52px;
+  border-color: var(--ind-blue-border);
+  background: var(--ind-blue-bg);
+  color: var(--ind-blue);
+}
+
+.industria-app .node-machine .node-ring {
+  width: 40px;
+  height: 40px;
+  border-color: var(--ind-green-border);
+  background: var(--ind-green-bg);
+  color: var(--ind-green);
+}
+
+.industria-app .node-machine.warn .node-ring {
+  border-color: var(--ind-amber-border);
+  background: var(--ind-amber-bg);
+  color: var(--ind-amber);
+}
+
+.industria-app .node-machine.crit .node-ring {
+  border-color: var(--ind-red-border);
+  background: var(--ind-red-bg);
+  color: var(--ind-red);
+  animation: ind-node-crit 1s infinite;
+}
+
+@keyframes ind-node-crit {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.15); }
+}
+
+.industria-app .log-body {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  background: var(--ind-bg-input);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius-sm);
+  padding: 10px 12px;
+  height: 165px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.industria-app .log-header {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ind-text-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.industria-app .log-line {
+  display: flex;
+  gap: 8px;
+}
+
+.industria-app .log-ts {
+  color: var(--ind-text-tertiary);
+  flex-shrink: 0;
+  font-size: 9px;
+}
+
+.industria-app .log-txt {
+  color: var(--ind-text-secondary);
+}
+
+.industria-app .log-line.warn .log-txt { color: var(--ind-amber); }
+.industria-app .log-line.crit .log-txt { color: var(--ind-red); }
+
+.industria-footer {
+  background: var(--ind-bg-surface);
+  border-top: 1px solid var(--ind-border);
+  padding: 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-footer .footer-left,
+.industria-footer .footer-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.industria-footer .footer-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--ind-border);
+}
+
+.industria-app .modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+.industria-app .modal-overlay.open {
+  display: flex;
+}
+
+.industria-app .modal {
+  background: var(--ind-bg-surface);
+  border: 1px solid var(--ind-border-mid);
+  border-radius: var(--ind-radius);
+  width: 500px;
+  max-width: calc(100vw - 32px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  animation: ind-modal-in 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes ind-modal-in {
+  from { transform: translateY(-12px) scale(0.97); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.industria-app .modal-head {
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid var(--ind-border);
+}
+
+.industria-app .modal-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.industria-app .modal-subtitle {
+  font-size: 11px;
+  color: var(--ind-text-tertiary);
+}
+
+.industria-app .modal-body {
+  padding: 16px 22px;
+}
+
+.industria-app .modal-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.industria-app .inject-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  background: var(--ind-bg-elevated);
+  border: 1px solid var(--ind-border);
+  border-radius: var(--ind-radius-sm);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all var(--ind-transition);
+}
+
+.industria-app .inject-option:hover {
+  border-color: var(--ind-border-mid);
+  background: var(--ind-bg-hover);
+}
+
+.industria-app .inject-option.selected {
+  border-color: var(--ind-blue);
+  background: var(--ind-blue-bg);
+}
+
+.industria-app .inject-machine {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ind-blue);
+  min-width: 82px;
+}
+
+.industria-app .inject-desc {
+  flex: 1;
+  font-size: 12px;
+  color: var(--ind-text-secondary);
+}
+
+.industria-app .severity-chip {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.industria-app .sev-critical {
+  background: var(--ind-red-bg);
+  color: var(--ind-red);
+  border: 1px solid var(--ind-red-border);
+}
+
+.industria-app .sev-warning {
+  background: var(--ind-amber-bg);
+  color: var(--ind-amber);
+  border: 1px solid var(--ind-amber-border);
+}
+
+.industria-app .modal-foot {
+  padding: 14px 22px;
+  border-top: 1px solid var(--ind-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.industria-app .btn-secondary {
+  padding: 7px 16px;
+  background: none;
+  border: 1px solid var(--ind-border-mid);
+  border-radius: var(--ind-radius-sm);
+  color: var(--ind-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.industria-app .btn-danger {
+  padding: 7px 16px;
+  background: var(--ind-red);
+  border: none;
+  border-radius: var(--ind-radius-sm);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.industria-app .btn-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1280px) {
+  .industria-app .main-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .industria-app .col-span-2 {
+    grid-column: 1 / -1;
+  }
+  .industria-app .col-right {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .industria-app .kpi-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .industria-app .coordinator-grid {
+    grid-template-columns: 180px 1fr;
+  }
+  .industria-app .log-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1280px) {
+  .industria-app .alerts-stats-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .industria-app .reports-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .industria-app .header-nav {
+    display: flex;
+    overflow-x: auto;
+    max-width: 55vw;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .industria-app .logo-name span {
+    display: none;
+  }
+
+  .industria-app .alerts-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .industria-app .reports-meta-grid {
+    grid-template-columns: 1fr;
+  }
+  .industria-app .page-body {
+    padding: 14px 16px 32px;
+  }
+  .industria-app .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .industria-app .main-grid {
+    grid-template-columns: 1fr;
+  }
+  .industria-app .machines-grid {
+    grid-template-columns: 1fr;
+  }
+  .industria-app .charts-row {
+    grid-template-columns: 1fr;
+  }
+  .industria-app .coordinator-grid {
+    grid-template-columns: 1fr;
+  }
+}
