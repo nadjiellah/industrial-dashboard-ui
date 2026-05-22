@@ -65,17 +65,6 @@ export function SmaKpiRow({ state }: SmaKpiRowProps) {
           </div>
           <div className="kpi-meta">Ampères · flotte</div>
         </div>
-
-        <div className="kpi-card">
-          <div className="kpi-card-header">
-            <span className="kpi-label">Fenêtre glissante</span>
-            <div className="kpi-icon green">📊</div>
-          </div>
-          <div className="kpi-value" style={{ color: 'var(--ind-text-primary)' }}>
-            30
-          </div>
-          <div className="kpi-meta">Pas de temps</div>
-        </div>
       </div>
     </div>
   )

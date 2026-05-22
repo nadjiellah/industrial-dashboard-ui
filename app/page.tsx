@@ -1,7 +1,14 @@
-'use client'
+"use client";
 
-import { IndustrialDashboard } from '@/components/industrial-dashboard'
+import { IndustrialDashboard } from "@/components/industrial-dashboard";
+import RealTimeDashboard from "@/components/RealTimeDashboard";
 
 export default function Page() {
-  return <IndustrialDashboard />
+  return (
+    <div>
+      <IndustrialDashboard />
+      
+      <RealTimeDashboard />
+    </div>
+  );
 }
